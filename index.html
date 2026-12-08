@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Martin &amp; Yasmin · 20 March 2027</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Italiana" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Allura" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500" rel="stylesheet">
+<style>body{margin:0;background:#3c1b22}a{color:#b3babd}a:hover{color:#e4cab1}summary::-webkit-details-marker{display:none}details[open]>summary>span[data-plus]{transform:rotate(45deg)}</style>
+</helmet>
+<div data-screen-label="Wedding RSVP site" style="position:relative;box-sizing:border-box;max-width:1680px;min-height:100vh;margin:0 auto;background:#3c1b22;color:#e4cab1;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(18px,17px + .25vw,21px);line-height:1.35;padding:clamp(22px,2.2vw,34px)">
+  <div style="position:absolute;inset:9px;border:1px solid rgba(228,202,177,.55);pointer-events:none"></div>
+  <div style="position:absolute;inset:13px;border:1px solid rgba(228,202,177,.55);pointer-events:none"></div>
+  <div style="height:{{ spacerH }};transition:{{ spacerTransition }}"></div>
+  <div ref="{{ frameRef }}" style="position:relative;perspective:{{ persp }}">
+    <div style="position:relative;transform-style:preserve-3d;transition:{{ flipTransition }};transform:{{ flip }}">
+      <div style="position:relative;backface-visibility:hidden;transform:{{ backTransform }};visibility:{{ backVis }}">
+        <svg viewBox="{{ capBox }}" style="display:block;width:100%;height:auto;fill:none;stroke:#e4cab1;stroke-opacity:.6;stroke-width:1.2"><path d="{{ capLines }}"></path><path d="{{ capTicks }}" style="stroke-width:{{ tickW }};stroke-dasharray:{{ tickDash }}"></path></svg>
+        <div style="margin:0 min(22px,2.78%);border-left:1px solid rgba(228,202,177,.6);border-right:1px solid rgba(228,202,177,.6);padding:0 12px 36px">
+          <div style="position:relative;margin-top:{{ pullMargin }};text-align:center;font-size:clamp(18px,16.5px + .4vw,23px);line-height:1.32">
+            <div>With love,<br>we invite you</div>
+            <div style="width:clamp(160px,14vw,220px);max-width:60%;height:1px;background:#e4cab1;opacity:.6;margin:12px auto"></div>
+            <div>to join us<br>in the celebration of our marriage</div>
+            <div style="font-family:Italiana,serif;font-size:clamp(34px,26px + 4.2vw,88px);line-height:1.1;margin-top:20px">Martin Bonnici</div>
+            <div style="font-family:Allura,cursive;font-size:clamp(34px,24px + 2.6vw,64px);line-height:.75">and</div>
+            <div style="font-family:Italiana,serif;font-size:clamp(34px,26px + 4.2vw,88px);line-height:1.1">Yasmin Cassar</div>
+            <div style="font-size:clamp(22px,19px + .8vw,32px);letter-spacing:.2em;padding-left:.2em;margin-top:16px">20 MARCH 2027</div>
+            <div style="font-size:clamp(14px,12.5px + .4vw,18px);letter-spacing:.14em;padding-left:.14em">4:00 PM</div>
+            <div style="display:{{ heroVenueDisplay }}">
+              <div style="width:160px;max-width:60%;height:1px;background:#e4cab1;opacity:.6;margin:14px auto"></div>
+              <div style="font-style:italic">Wedding Ceremony</div>
+              <div>Santwarju tal-Ħniena<br>(Our Lady of Mercy Chapel)<br>Qrendi</div>
+              <div style="font-style:italic;margin-top:14px">followed by a reception at</div>
+              <div>Palazzo Guarena<br>Qrendi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button onClick="{{ open }}" aria-label="Open your invitation" style="display:{{ frontDisplay }};position:absolute;left:50%;top:50%;width:min(clamp(288px,22vw,320px),80%);aspect-ratio:348/479;transform:translate(-50%,-54%);padding:0;border:0;border-radius:50%;background:#766f38 url(assets/oval-monogram.png) center/104% 103% no-repeat;backface-visibility:hidden;cursor:pointer;box-shadow:0 18px 30px -12px rgba(0,0,0,.6);transition:box-shadow .3s" style-hover="box-shadow:0 28px 40px -12px rgba(0,0,0,.7)"></button>
+    </div>
+    <div style="position:absolute;left:0;right:0;bottom:14px;text-align:center;pointer-events:none;opacity:{{ hintOpacity }};transition:opacity .35s">
+      <div style="font-family:Italiana,serif;font-size:26px;line-height:1.1">{{ guest }}</div>
+      <div style="font-style:italic;font-size:17px;margin-top:4px">Tap the card to open your invitation</div>
+    </div>
+  </div>
+  <div style="position:relative;display:{{ restDisplay }};opacity:{{ restOpacity }};transition:opacity .9s ease">
+    <div style="margin:0 min(22px,2.78%);border-left:1px solid rgba(228,202,177,.6);border-right:1px solid rgba(228,202,177,.6);padding:0 18px;text-align:center">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:0 0 30px"><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div><div style="width:6px;height:6px;background:#e4cab1;transform:rotate(45deg)"></div><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div></div>
+      <div style="display:grid;grid-template-columns:{{ triCols }};align-items:center;gap:34px 0">
+        <div style="order:1;padding:0 {{ colPad }}">
+          <div style="display:{{ narrowFlex }};align-items:center;justify-content:center;gap:12px;padding:0 0 34px"><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div><div style="width:6px;height:6px;background:#e4cab1;transform:rotate(45deg)"></div><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div></div>
+          <div style="font-style:italic;font-size:1.12em">Wedding Ceremony</div>
+          <div style="font-size:15px;letter-spacing:.2em;padding-left:.2em;margin:2px 0 8px;color:#b3babd">4:00 PM</div>
+          <div style="font-size:clamp(24px,21px + .7vw,32px);font-weight:500;line-height:1.2">Santwarju tal-Ħniena</div>
+          <div>(Our Lady of Mercy Chapel)<br>Qrendi</div>
+          <a href="https://www.google.com/maps/search/Sanctuary+of+Our+Lady+of+Mercy,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#b3babd;font-style:italic;text-underline-offset:4px" style-hover="color:#e4cab1">Open in Maps</a>
+        </div>
+        <div style="order:{{ rsvpOrder }};border-left:{{ colBorder }};border-right:{{ colBorder }};padding:0 {{ colPad }}">
+          <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd">KINDLY</div>
+          <div style="font-size:clamp(52px,44px + 2vw,76px);line-height:1.05;letter-spacing:.05em;padding-left:.05em">RSVP</div>
+          <sc-if value="{{ hasDeadline }}" hint-placeholder-val="{{ false }}"><div style="font-style:italic">by {{ deadline }}</div></sc-if>
+          <sc-if value="{{ unanswered }}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:1.1em;line-height:1.25;margin-top:12px">We can’t wait<br>to celebrate with you!</div>
+            <sc-if value="{{ hasGuest }}" hint-placeholder-val="{{ true }}"><div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15;margin:14px 0 18px">{{ guest }}</div></sc-if>
+            <sc-if value="{{ needsName }}" hint-placeholder-val="{{ false }}"><input ref="{{ nameRef }}" type="text" autocomplete="name" maxlength="120" aria-label="Your name" placeholder="Your name" style="display:block;box-sizing:border-box;width:min(280px,100%);height:48px;margin:14px auto 18px;padding:0 8px;border:0;border-bottom:1px solid rgba(228,202,177,.7);border-radius:0;background:transparent;color:#e4cab1;text-align:center;font:400 26px/1 Italiana,serif;outline-offset:4px"></sc-if>
+            <button onClick="{{ accept }}" style="display:block;width:min(240px,100%);height:48px;margin:0 auto 10px;padding:0;border:1px solid #e4cab1;border-radius:24px;background:#e4cab1;color:#3c1b22;font:600 18px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer" style-hover="background:#f1dfcc">Joyfully accept</button>
+            <button onClick="{{ decline }}" style="display:block;width:min(240px,100%);height:48px;margin:0 auto;padding:0;border:1px solid #e4cab1;border-radius:24px;background:transparent;color:#e4cab1;font:600 18px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer" style-hover="background:rgba(228,202,177,.14)">Regretfully decline</button>
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-style:italic;margin-top:12px">{{ error }}</div></sc-if>
+          </sc-if>
+          <sc-if value="{{ accepted }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:1.1em;margin-top:12px">Thank you,</div>
+            <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15">{{ guest }}</div>
+            <div style="font-size:1.1em;line-height:1.25;margin-top:10px">Your reply is in.<br>See you on 20 March.</div>
+            <button onClick="{{ reset }}" style="display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#b3babd;font:italic 500 17px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
+          </sc-if>
+          <sc-if value="{{ declined }}" hint-placeholder-val="{{ false }}">
+            <div style="font-size:1.1em;margin-top:12px">Thank you for letting us know,</div>
+            <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15">{{ guest }}</div>
+            <div style="font-size:1.1em;margin-top:10px">You will be missed.</div>
+            <button onClick="{{ reset }}" style="display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#b3babd;font:italic 500 17px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
+          </sc-if>
+        </div>
+        <div style="order:3;padding:0 {{ colPad }}">
+          <div style="font-style:italic;font-size:1.12em">followed by a reception at</div>
+          <div style="font-size:clamp(24px,21px + .7vw,32px);font-weight:500;line-height:1.2;margin-top:6px">Palazzo Guarena</div>
+          <div>Qrendi</div>
+          <a href="https://www.google.com/maps/search/Palazzo+Guarena,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#b3babd;font-style:italic;text-underline-offset:4px" style-hover="color:#e4cab1">Open in Maps</a>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 0 30px"><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div><div style="width:6px;height:6px;background:#e4cab1;transform:rotate(45deg)"></div><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div></div>
+      <div style="display:grid;grid-template-columns:{{ triCols }};align-items:center;gap:24px 0">
+        <div style="order:1;padding:0 {{ colPad }}">
+          <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd">DRESS CODE</div>
+          <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,40px);line-height:1.15;margin-top:4px">Formal attire</div>
+        </div>
+        <div style="order:{{ kiteOrder }}">
+          <img src="assets/iris-liner.png" alt="" style="display:block;width:min(clamp(216px,18vw,270px),70%);height:auto;margin:0 auto -8%;clip-path:polygon(50% 0,100% 52.5%,50% 86%,0 52.5%)">
+        </div>
+        <div style="order:3;padding:0 {{ colPad }}">
+          <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd">GIFTS</div>
+          <div style="font-size:1.06em;line-height:1.3;margin-top:6px">Your presence is the only gift we ask for.</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 0 26px"><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div><div style="width:6px;height:6px;background:#e4cab1;transform:rotate(45deg)"></div><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div></div>
+      <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd;margin-bottom:8px">QUESTIONS</div>
+      <div style="max-width:760px;margin:0 auto;text-align:left">
+        <details style="border-bottom:1px solid rgba(228,202,177,.4)">
+          <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:1.12em;font-weight:500;line-height:1.2">What time should I arrive?<span data-plus="1" style="flex:none;font-size:24px;line-height:1;font-weight:400;transition:transform .2s">+</span></summary>
+          <div style="padding:0 28px 18px 0">The ceremony begins at 4:00 PM. Please arrive a little earlier to find your seat.</div>
+        </details>
+        <details style="border-bottom:1px solid rgba(228,202,177,.4)">
+          <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:1.12em;font-weight:500;line-height:1.2">How do I get to the reception?<span data-plus="1" style="flex:none;font-size:24px;line-height:1;font-weight:400;transition:transform .2s">+</span></summary>
+          <div style="padding:0 28px 18px 0">Palazzo Guarena is also in Qrendi, a few minutes from the chapel by car.</div>
+        </details>
+        <details style="border-bottom:1px solid rgba(228,202,177,.4)">
+          <summary style="list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;font-size:1.12em;font-weight:500;line-height:1.2">Can I bring a guest?<span data-plus="1" style="flex:none;font-size:24px;line-height:1;font-weight:400;transition:transform .2s">+</span></summary>
+          <div style="padding:0 28px 18px 0">Places are reserved for the guests named on your invitation.</div>
+        </details>
+      </div>
+      <div style="width:clamp(104px,8vw,124px);aspect-ratio:348/479;margin:40px auto 0;border-radius:50%;background:#766f38 url(assets/oval-monogram.png) center/104% 103% no-repeat;box-shadow:0 10px 16px -8px rgba(0,0,0,.6)"></div>
+      <div style="position:relative;font-size:13px;letter-spacing:.24em;padding-left:.24em;margin:22px 0 {{ endPull }}">XX. III. MMXXVII</div>
+    </div>
+    <svg viewBox="{{ capBox }}" style="display:block;width:100%;height:auto;fill:none;stroke:#e4cab1;stroke-opacity:.6;stroke-width:1.2;transform:scaleY(-1)"><path d="{{ capLines }}"></path><path d="{{ capTicks }}" style="stroke-width:{{ tickW }};stroke-dasharray:{{ tickDash }}"></path></svg>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;guestNames&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Anna &amp; Luke&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Guest&quot;},&quot;rsvpDeadline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;RSVP&quot;},&quot;startOpened&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Intro&quot;}}">
+class Component extends DCLogic {
+  // Google Apps Script web app URL (ends in /exec). Replies are added to the sheet behind it.
+  endpoint = '';
+  state = { open: false, shown: false, done: false, reply: null, name: '', error: '', w: 0, flipH: 0, vh: 0 };
+  nameRef = React.createRef();
+  frameRef = React.createRef();
+  componentDidMount() {
+    this.measure = () => {
+      const el = this.frameRef.current;
+      if (!el) return;
+      const w = el.clientWidth, flipH = el.offsetHeight, vh = window.innerHeight, s = this.state;
+      if (w !== s.w || flipH !== s.flipH || vh !== s.vh) this.setState({ w, flipH, vh });
+    };
+    this.measure();
+    try {
+      const saved = JSON.parse(localStorage.getItem(this.storeKey()) || 'null');
+      if (saved && (saved.reply === 'yes' || saved.reply === 'no')) this.setState({ reply: saved.reply, name: String(saved.name || '') });
+    } catch (e) {}
+    if (window.ResizeObserver && this.frameRef.current) { this.ro = new ResizeObserver(this.measure); this.ro.observe(this.frameRef.current); }
+    window.addEventListener('resize', this.measure);
+  }
+  componentWillUnmount() {
+    if (this.ro) this.ro.disconnect();
+    window.removeEventListener('resize', this.measure);
+  }
+  urlGuest() {
+    try { return (new URLSearchParams(window.location.search).get('guest') || '').trim(); } catch (e) { return ''; }
+  }
+  guest() { return this.urlGuest() || this.state.name || ''; }
+  storeKey() { return 'rsvp:' + this.urlGuest(); }
+  forget() { try { localStorage.removeItem(this.storeKey()); } catch (e) {} }
+  respond(reply) {
+    const typed = this.nameRef.current ? this.nameRef.current.value.trim() : '';
+    const name = this.urlGuest() || typed || this.state.name;
+    if (!name) { this.setState({ error: 'Please enter your name first.' }); return; }
+    if (!this.endpoint) { this.setState({ name, error: 'RSVP is not open yet. Please check back soon.' }); return; }
+    this.setState({ reply, name, error: '' });
+    try { localStorage.setItem(this.storeKey(), JSON.stringify({ reply, name })); } catch (e) {}
+    fetch(this.endpoint, { method: 'POST', body: JSON.stringify({ guest: name, reply }) })
+      .then(r => r.json())
+      .then(d => { if (!d || !d.ok) throw new Error('not saved'); })
+      .catch(() => {
+        this.forget();
+        this.setState({ reply: null, error: 'Sorry, we could not send your reply. Please try again.' });
+      });
+  }
+  openCard() {
+    if (this.state.open) return;
+    this.setState({ open: true });
+    setTimeout(() => this.setState({ shown: true }), 500);
+    setTimeout(() => this.setState({ done: true }), 1200);
+  }
+  renderVals() {
+    const s = this.state, skip = !!this.props.startOpened;
+    const open = skip || s.open, shown = skip || s.shown, done = skip || s.done;
+    const vw = window.innerWidth, vh = s.vh || window.innerHeight;
+    const pad = Math.min(34, Math.max(22, 0.022 * vw));
+    const W = s.w || Math.min(vw, 1680) - 2 * pad;
+    const wide = W >= 880;
+    // deco arch geometry, drawn in px for the measured frame width
+    const r1 = n => Math.round(n * 10) / 10;
+    const m = Math.min(22, 0.0278 * W);
+    const H = Math.round(Math.min(0.289 * W, 150 + 0.06 * W));
+    const g = W < 520 ? 18 : Math.min(30, 18 + (W - 520) * 0.02);
+    const st = W < 520 ? 11 : 16;
+    const y0 = H - 13, x1 = m + st, x2 = W - m - st, rx = (x2 - x1) / 2, ry = y0 - 10, peak = 10 + 0.9 * g;
+    const arc = (a, b, c, d) => 'M' + r1(a) + ' ' + y0 + 'A' + r1(b) + ' ' + r1(c) + ' 0 0 1 ' + r1(d) + ' ' + y0;
+    const capLines = 'M' + r1(m + .5) + ' ' + H + 'V' + y0 + 'H' + r1(x1 + g) + 'M' + r1(W - m - .5) + ' ' + H + 'V' + y0 + 'H' + r1(x2 - g) + arc(x1, rx, ry, x2) + arc(x1 + g, rx - g, ry - 0.9 * g, x2 - g);
+    const capTicks = arc(x1 + g / 2, rx - g / 2, ry - 0.45 * g, x2 - g / 2);
+    const spacer = (!open && s.flipH) ? Math.max(0, (vh - 2 * pad - s.flipH) / 2) : 0;
+    const ease = 'cubic-bezier(.6,.05,.25,1)';
+    const r = s.reply, deadline = (this.props.rsvpDeadline || '').trim();
+    return {
+      guest: this.guest(), deadline, hasDeadline: !!deadline, frameRef: this.frameRef,
+      capBox: '0 0 ' + r1(W) + ' ' + H, capLines, capTicks,
+      tickW: String(r1(0.75 * g)), tickDash: W < 520 ? '1.2 9.4' : '1.4 ' + r1(9.4 + (g - 18) * 0.35),
+      pullMargin: '-' + Math.round(H - (peak + 0.28 * (y0 - peak))) + 'px',
+      endPull: '-' + Math.round(13 + 0.45 * (y0 - peak)) + 'px',
+      persp: Math.max(1400, Math.round(W * 2.2)) + 'px',
+      spacerH: Math.round(spacer) + 'px', spacerTransition: open ? 'height 1.1s ' + ease : 'none',
+      triCols: wide ? 'minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr)' : 'minmax(0,1fr)',
+      rsvpOrder: wide ? '2' : '0', kiteOrder: wide ? '2' : '0',
+      colBorder: wide ? '1px solid rgba(228,202,177,.35)' : '0',
+      colPad: wide ? '36px' : '0px',
+      heroVenueDisplay: wide ? 'none' : 'block', narrowFlex: wide ? 'none' : 'flex',
+      flip: done ? 'none' : (open ? 'rotateY(180deg)' : 'rotateY(0deg)'),
+      backTransform: done ? 'none' : 'rotateY(180deg)',
+      flipTransition: done ? 'none' : 'transform 1.1s ' + ease,
+      backVis: open ? 'visible' : 'hidden',
+      frontDisplay: done ? 'none' : 'block',
+      hintOpacity: open ? '0' : '1',
+      restDisplay: open ? 'block' : 'none',
+      restOpacity: shown ? '1' : '0',
+      open: () => this.openCard(),
+      unanswered: !r, accepted: r === 'yes', declined: r === 'no',
+      hasGuest: !!this.urlGuest(), needsName: !this.urlGuest(), nameRef: this.nameRef,
+      error: s.error, hasError: !!s.error,
+      accept: () => this.respond('yes'),
+      decline: () => this.respond('no'),
+      reset: () => { this.forget(); this.setState({ reply: null, error: '' }); },
+    };
+  }
+}
+</script>
+</body>
+</html>
