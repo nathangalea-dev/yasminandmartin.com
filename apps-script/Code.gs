@@ -1,29 +1,16 @@
-// RSVP receiver for yasminandmartin.com.
+// RSVP receiver for yasminandmartin.com (from the design's "Google Sheet setup" notes).
 // Lives in the Google Sheet that collects replies (Extensions > Apps Script).
 // Deploy > New deployment > Web app: Execute as "Me", Who has access "Anyone".
-const SHEET_NAME = 'RSVPs';
-
+// One row per guest device: ID, Name, Reply, Last updated. A changed reply updates the row.
 function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const data = JSON.parse(e.postData.contents);
-    let guest = String(data.guest || '').trim().slice(0, 120);
-    const reply = data.reply === 'yes' ? 'Accepts' : data.reply === 'no' ? 'Declines' : '';
-    if (!guest || !reply) return json({ ok: false });
-    if (/^[=+\-@]/.test(guest)) guest = "'" + guest; // never let a name run as a formula
-    const book = SpreadsheetApp.getActiveSpreadsheet();
-    const sheet = book.getSheetByName(SHEET_NAME) || book.insertSheet(SHEET_NAME);
-    if (sheet.getLastRow() === 0) sheet.appendRow(['Received', 'Guest', 'Reply']);
-    sheet.appendRow([new Date(), guest, reply]);
-    return json({ ok: true });
-  } catch (err) {
-    return json({ ok: false });
-  } finally {
-    lock.releaseLock();
-  }
-}
-
-function json(body) {
-  return ContentService.createTextOutput(JSON.stringify(body)).setMimeType(ContentService.MimeType.JSON);
+  var d = JSON.parse(e.postData.contents);
+  var clean = function (v) { v = String(v || '').slice(0, 120); return /^[=+\-@]/.test(v) ? "'" + v : v; };
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
+  if (sh.getLastRow() === 0) sh.appendRow(['ID', 'Name', 'Reply', 'Last updated']);
+  var ids = sh.getRange(1, 1, sh.getLastRow(), 1).getValues();
+  var row = -1;
+  for (var i = 1; i < ids.length; i++) if (ids[i][0] === d.id) { row = i + 1; break; }
+  var vals = [clean(d.id), clean(d.name), clean(d.reply), new Date()];
+  if (row > 0) sh.getRange(row, 1, 1, 4).setValues([vals]); else sh.appendRow(vals);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
 }

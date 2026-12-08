@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Italiana" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Allura" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500" rel="stylesheet">
-<style>body{margin:0;background:#d3c6bb}a{color:#b3babd}a:hover{color:#e4cab1}</style>
+<style>body{margin:0;background:#d3c6bb}a{color:#b3babd}a:hover{color:#e4cab1}input::placeholder{color:rgba(228,202,177,.75);font-style:italic}</style>
 </helmet>
 <div style="position:relative;overflow:hidden;box-sizing:border-box;min-height:100vh;background:#d3c6bb url(assets/linen-tile.png) 0 0/330px auto;padding:{{ envTop }} {{ envSide }} {{ envBottom }};transition:padding-top 1.1s cubic-bezier(.6,.05,.25,1)">
 <div data-screen-label="Wedding RSVP site" style="position:relative;box-sizing:border-box;max-width:1280px;min-height:{{ cardMinH }};margin:0 auto;background:#3c1b22;box-shadow:0 1px 2px rgba(40,25,25,.4),0 30px 60px -24px rgba(40,25,25,.6);color:#e4cab1;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(18px,17px + .25vw,21px);line-height:1.35;padding:10px">
@@ -50,8 +50,7 @@
       <button onClick="{{ open }}" aria-label="Open your invitation" style="display:{{ frontDisplay }};position:absolute;left:50%;top:{{ ovalTop }};width:{{ ovalW }};aspect-ratio:348/479;transform:translateX(-50%);padding:0;border:0;border-radius:50%;background:#766f38 url(assets/oval-monogram.png) center/104% 103% no-repeat;backface-visibility:hidden;cursor:pointer;box-shadow:0 18px 30px -12px rgba(0,0,0,.6);transition:box-shadow .3s" style-hover="box-shadow:0 28px 40px -12px rgba(0,0,0,.7)"></button>
     </div>
     <div style="position:absolute;left:0;right:0;top:{{ hintTop }};text-align:center;pointer-events:none;opacity:{{ hintOpacity }};transition:opacity .35s">
-      <div style="font-family:Italiana,serif;font-size:26px;line-height:1.1">{{ guest }}</div>
-      <div style="font-style:italic;font-size:17px;margin-top:4px">Tap the card to open your invitation</div>
+      <div style="font-style:italic;font-size:17px">Tap the card to open your invitation</div>
     </div>
   </div>
   <div style="position:relative;visibility:{{ restVis }};opacity:{{ restOpacity }};transition:opacity .9s ease">
@@ -67,23 +66,24 @@
           <a href="https://www.google.com/maps/search/Sanctuary+of+Our+Lady+of+Mercy,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:44px;padding:0 22px;margin-top:12px;border-radius:22px;background:#b3babd;color:#3c1b22;font-size:17px;font-weight:600;text-decoration:none" style-hover="background:#cdd3d5;color:#3c1b22">Open in Maps</a>
         </div>
         <div style="order:{{ rsvpOrder }};padding:0 {{ rsvpPad }}">
-          <div style="width:min(340px,100%);aspect-ratio:348/479;margin:0 auto;padding:14px;box-sizing:border-box;border-radius:50%;background:#9b8d43;box-shadow:0 18px 30px -14px rgba(0,0,0,.55)">
-            <div style="height:100%;box-sizing:border-box;border-radius:50%;background:#766f38;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;font-size:18px;font-weight:500;line-height:1.25">
+          <div style="position:relative;left:50%;transform:translateX(-50%);width:{{ rsvpW }};height:{{ rsvpH }};padding:14px;box-sizing:border-box;border-radius:50%;background:#9b8d43;box-shadow:0 18px 30px -14px rgba(0,0,0,.55)">
+            <div style="height:100%;box-sizing:border-box;border-radius:50%;background:#766f38;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 {{ rsvpInPad }};font-size:{{ rsvpFont }};font-weight:500;line-height:1.25">
               <div style="font-size:15px;letter-spacing:.22em;padding-left:.22em">KINDLY</div>
-              <div style="font-size:44px;font-weight:400;line-height:1.05;letter-spacing:.05em;padding-left:.05em">RSVP</div>
+              <div style="font-size:{{ rsvpTitle }};font-weight:400;line-height:1.05;letter-spacing:.05em;padding-left:.05em">RSVP</div>
               <sc-if value="{{ hasDeadline }}" hint-placeholder-val="{{ false }}"><div style="font-style:italic;font-size:17px">by {{ deadline }}</div></sc-if>
               <div style="width:110px;height:1px;background:#e4cab1;opacity:.6;margin:10px auto 12px"></div>
               <sc-if value="{{ unanswered }}" hint-placeholder-val="{{ true }}">
-                <div>We can’t wait<br>to celebrate with you!</div>
-                <div style="margin:10px 0 12px"><sc-if value="{{ hasGuest }}" hint-placeholder-val="{{ true }}"><div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div></sc-if><sc-if value="{{ needsName }}" hint-placeholder-val="{{ false }}"><input ref="{{ nameRef }}" type="text" autocomplete="name" maxlength="120" aria-label="Your name" placeholder="Your name" style="display:block;box-sizing:border-box;width:184px;max-width:100%;height:36px;margin:0 auto;padding:0 6px;border:0;border-bottom:1px solid rgba(228,202,177,.8);border-radius:0;background:transparent;color:#e4cab1;text-align:center;font:400 22px/1 Italiana,serif;outline-offset:3px"></sc-if></div>
-                <button onClick="{{ accept }}" style="display:block;width:184px;max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto 8px;background:#e4cab1;color:#3c1b22" style-hover="background:#f1dfcc">Joyfully accept</button>
-                <button onClick="{{ decline }}" style="display:block;width:184px;max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto;background:transparent;color:#e4cab1" style-hover="background:rgba(228,202,177,.16)">Regretfully decline</button>
+                <sc-if value="{{ notFailed }}" hint-placeholder-val="{{ true }}"><div>We can’t wait<br>to celebrate with you!</div></sc-if>
+                <sc-if value="{{ failed }}" hint-placeholder-val="{{ false }}"><div>That didn’t send.<br>Please try again.</div></sc-if>
+                <input value="{{ name }}" onChange="{{ setName }}" placeholder="{{ namePlaceholder }}" aria-label="Your name" autocomplete="name" maxlength="80" style="display:block;box-sizing:border-box;width:{{ rsvpBtnW }};max-width:100%;height:44px;margin:4px auto 10px;padding:0;border:0;border-bottom:{{ nameBorder }};border-radius:0;background:transparent;color:#e4cab1;font:500 20px/1 'Cormorant Garamond',Georgia,serif;text-align:center;outline:none" style-focus="border-bottom:2px solid #e4cab1">
+                <button onClick="{{ accept }}" disabled="{{ sending }}" style="display:block;width:{{ rsvpBtnW }};max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto 8px;background:#e4cab1;color:#3c1b22" style-hover="background:#f1dfcc">{{ acceptLabel }}</button>
+                <button onClick="{{ decline }}" disabled="{{ sending }}" style="display:block;width:{{ rsvpBtnW }};max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto;background:transparent;color:#e4cab1" style-hover="background:rgba(228,202,177,.16)">{{ declineLabel }}</button>
               </sc-if>
               <sc-if value="{{ accepted }}" hint-placeholder-val="{{ false }}">
                 <div>Thank you,</div>
                 <div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div>
                 <div style="margin:8px 0 12px">Your reply is in.<br>See you on 20 March.</div>
-                <button onClick="{{ calendar }}" style="display:block;width:184px;max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto;background:#e4cab1;color:#3c1b22" style-hover="background:#f1dfcc">Add to calendar</button>
+                <button onClick="{{ calendar }}" style="display:block;width:{{ rsvpBtnW }};max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto;background:#e4cab1;color:#3c1b22" style-hover="background:#f1dfcc">Add to calendar</button>
                 <button onClick="{{ reset }}" style="display:block;margin:4px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#e4cab1;font:italic 500 16px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
               </sc-if>
               <sc-if value="{{ declined }}" hint-placeholder-val="{{ false }}">
@@ -94,7 +94,6 @@
               </sc-if>
             </div>
           </div>
-          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-style:italic;margin-top:14px">{{ error }}</div></sc-if>
         </div>
         <div style="order:3;padding:0 {{ colPad }}">
           <div style="font-style:italic;font-size:1.12em;text-wrap:balance">followed by a reception at</div>
@@ -144,12 +143,9 @@
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;guestNames&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Anna &amp; Luke&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Guest&quot;},&quot;rsvpDeadline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;RSVP&quot;},&quot;startOpened&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Intro&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;sheetUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;RSVP&quot;},&quot;rsvpDeadline&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;RSVP&quot;},&quot;startOpened&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Intro&quot;}}">
 class Component extends DCLogic {
-  // Google Apps Script web app URL (ends in /exec). Replies are added to the sheet behind it.
-  endpoint = '';
-  state = { open: false, shown: false, done: false, reply: null, name: '', error: '', faq: -1, w: 0, flipH: 0, vh: 0 };
-  nameRef = React.createRef();
+  state = { open: false, shown: false, done: false, reply: null, name: '', sending: null, failed: false, nameError: false, faq: -1, w: 0, flipH: 0, vh: 0 };
   el = null;
   measure = () => {
     const el = this.el;
@@ -166,11 +162,9 @@ class Component extends DCLogic {
     this.measure();
   };
   componentDidMount() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(this.storeKey()) || 'null');
-      if (saved && (saved.reply === 'yes' || saved.reply === 'no')) this.setState({ reply: saved.reply, name: String(saved.name || '') });
-    } catch (e) {}
     window.addEventListener('resize', this.measure);
+    try { const saved = JSON.parse(localStorage.getItem('wedding-rsvp') || 'null'); if (saved && saved.name) this.setState({ name: saved.name, reply: saved.reply || null }); } catch (e) {}
+    try { const g = (new URLSearchParams(window.location.search).get('guest') || '').trim().slice(0, 80); if (g && !this.state.name) this.setState(st => st.name ? null : { name: g }); } catch (e) {}
     this.measure();
   }
   componentDidUpdate() { this.measure(); }
@@ -178,26 +172,18 @@ class Component extends DCLogic {
     if (this.ro) this.ro.disconnect();
     window.removeEventListener('resize', this.measure);
   }
-  urlGuest() {
-    try { return (new URLSearchParams(window.location.search).get('guest') || '').trim(); } catch (e) { return ''; }
-  }
-  guest() { return this.urlGuest() || this.state.name || ''; }
-  storeKey() { return 'rsvp:' + this.urlGuest(); }
-  forget() { try { localStorage.removeItem(this.storeKey()); } catch (e) {} }
-  respond(reply) {
-    const typed = this.nameRef.current ? this.nameRef.current.value.trim() : '';
-    const name = this.urlGuest() || typed || this.state.name;
-    if (!name) { this.setState({ error: 'Please enter your name first.' }); return; }
-    if (!this.endpoint) { this.setState({ name, error: 'RSVP is not open yet. Please check back soon.' }); return; }
-    this.setState({ reply, name, error: '' });
-    try { localStorage.setItem(this.storeKey(), JSON.stringify({ reply, name })); } catch (e) {}
-    fetch(this.endpoint, { method: 'POST', body: JSON.stringify({ guest: name, reply }) })
-      .then(r => r.json())
-      .then(d => { if (!d || !d.ok) throw new Error('not saved'); })
-      .catch(() => {
-        this.forget();
-        this.setState({ reply: null, error: 'Sorry, we could not send your reply. Please try again.' });
-      });
+  guest() { return (this.state.name || '').trim(); }
+  submit(v) {
+    const name = this.guest();
+    if (!name) { this.setState({ nameError: true }); return; }
+    if (this.state.sending) return;
+    let id = '';
+    try { id = localStorage.getItem('wedding-rsvp-id') || ''; if (!id) { id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem('wedding-rsvp-id', id); } } catch (e) {}
+    const url = (this.props.sheetUrl || '').trim(), body = JSON.stringify({ id, name, reply: v === 'yes' ? 'Accepts' : 'Declines' });
+    this.setState({ sending: v, failed: false });
+    const send = url ? fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body }).then(r => { if (!r.ok) throw new Error('send failed'); return r.json(); }).then(d => { if (!d || d.ok !== true) throw new Error('not saved'); }) : Promise.reject(new Error('no sheet URL'));
+    send.then(() => { this.setState({ reply: v, sending: null }); try { localStorage.setItem('wedding-rsvp', JSON.stringify({ name, reply: v })); } catch (e) {} })
+      .catch(() => this.setState({ sending: null, failed: true }));
   }
   addToCalendar() {
     const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Martin and Yasmin//Wedding//EN', 'BEGIN:VEVENT', 'UID:martin-yasmin-20270320@wedding', 'DTSTAMP:20261208T000000Z',
@@ -266,16 +252,24 @@ class Component extends DCLogic {
     const ovalH = Math.max(220, Math.min(Math.min(Math.min(320, Math.max(288, 0.22 * vw)), 0.8 * W) * 479 / 348, vh - envTop - pad - ovalEdge - 110));
     const hintTop = ovalEdge + ovalH + 18;
     const bleed = Math.round(23.4 * sc + Math.min(44, Math.max(12, 0.035 * W))) - Math.round(23.4 * sc) - 2;
+    const sidePadN = Math.round(23.4 * sc + Math.min(44, Math.max(12, 0.035 * W)));
+    const rsvpW = Math.round(wide ? Math.min(340, Math.max(300, (W - 2 * sidePadN) * 1.1 / 3.1)) : Math.min(340, W - 2 * (sidePadN - bleed) - 8));
+    const compact = rsvpW < 320, deadlineOn = !!(this.props.rsvpDeadline || '').trim();
+    const rsvpH = Math.round(Math.max(rsvpW * 479 / 348, (compact ? 276 : 290) + (deadlineOn ? 23 : 0) + 132));
     const ease = 'cubic-bezier(.6,.05,.25,1)';
     const faqs = {};
     for (let i = 0; i < 8; i++) { const on = s.faq === i; faqs['faq' + i] = { toggle: () => this.setState({ faq: on ? -1 : i }), expanded: on, rows: on ? '1fr' : '0fr', opacity: on ? '1' : '0', shift: on ? 'translateY(0)' : 'translateY(-8px)', plus: on ? 'rotate(45deg)' : 'rotate(0deg)' }; }
     const r = s.reply, deadline = (this.props.rsvpDeadline || '').trim();
     return {
       ...faqs,
+      rsvpW: rsvpW + 'px', rsvpH: rsvpH + 'px', rsvpTitle: compact ? '38px' : '44px', rsvpFont: compact ? '17px' : '18px', rsvpInPad: compact ? '20px' : '30px', rsvpBtnW: Math.min(compact ? 168 : 184, rsvpW - 90) + 'px',
+      name: s.name, setName: e => this.setState({ name: e.target.value, nameError: false }), namePlaceholder: s.nameError ? 'Please enter your name' : 'Your name',
+      nameBorder: s.nameError ? '2px solid #f1dfcc' : '1px solid rgba(228,202,177,.8)', sending: !!s.sending, failed: s.failed, notFailed: !s.failed,
+      acceptLabel: s.sending === 'yes' ? 'Sending…' : 'Joyfully accept', declineLabel: s.sending === 'no' ? 'Sending…' : 'Regretfully decline',
       calendar: () => this.addToCalendar(), bandBleed: '-' + bleed + 'px', bandPadX: bleed + 'px', rsvpPad: wide ? '12px' : '0px',
       ovalW: Math.round(ovalH * 348 / 479) + 'px', ovalTop: Math.round(ovalEdge) + 'px', hintTop: Math.round(hintTop) + 'px',
       linesTop: r1(pad + TOP.H * sc) + 'px', linesBottom: r1(pad + BOT.H * sc) + 'px', textTopPx: Math.round(textTop) + 'px', endPad: Math.round(80 * sc) + 'px',
-      patInset: Math.round(pad + 23.4 * sc + 3) + 'px', patTop: Math.round(pad + hintTop + 78) + 'px', patSize: Math.round(Math.min(762, Math.max(420, W - 46.8 * sc))) + 'px',
+      patInset: Math.round(pad + 23.4 * sc + 3) + 'px', patTop: Math.round(pad + hintTop + 48) + 'px', patSize: Math.round(Math.min(762, Math.max(420, W - 46.8 * sc))) + 'px',
       patOpacity: open ? '0' : '1', patVis: done ? 'hidden' : 'visible', restVis: open ? 'visible' : 'hidden',
       envTop: envTop + 'px', envSide: envSide + 'px', envBottom: envBottom + 'px', cardMinH: Math.max(0, vh - envTop - envBottom) + 'px',
       guest: this.guest(), deadline, hasDeadline: !!deadline, frameRef: this.frameRef,
@@ -299,11 +293,9 @@ class Component extends DCLogic {
       restOpacity: shown ? '1' : '0',
       open: () => this.openCard(),
       unanswered: !r, accepted: r === 'yes', declined: r === 'no',
-      hasGuest: !!this.urlGuest(), needsName: !this.urlGuest(), nameRef: this.nameRef,
-      error: s.error, hasError: !!s.error,
-      accept: () => this.respond('yes'),
-      decline: () => this.respond('no'),
-      reset: () => { this.forget(); this.setState({ reply: null, error: '' }); },
+      accept: () => this.submit('yes'),
+      decline: () => this.submit('no'),
+      reset: () => this.setState({ reply: null }),
     };
   }
 }
