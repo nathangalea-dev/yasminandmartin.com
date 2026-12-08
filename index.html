@@ -64,55 +64,63 @@
           <div style="font-size:15px;letter-spacing:.2em;padding-left:.2em;margin:2px 0 8px;color:#b3babd">4:00 PM</div>
           <div style="font-size:clamp(24px,21px + .7vw,32px);font-weight:500;line-height:1.2">Santwarju tal-Ħniena</div>
           <div>(Our Lady of Mercy Chapel)<br>Qrendi</div>
-          <a href="https://www.google.com/maps/search/Sanctuary+of+Our+Lady+of+Mercy,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#b3babd;font-style:italic;text-underline-offset:4px" style-hover="color:#e4cab1">Open in Maps</a>
+          <a href="https://www.google.com/maps/search/Sanctuary+of+Our+Lady+of+Mercy,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:44px;padding:0 22px;margin-top:12px;border-radius:22px;background:#b3babd;color:#3c1b22;font-size:17px;font-weight:600;text-decoration:none" style-hover="background:#cdd3d5;color:#3c1b22">Open in Maps</a>
         </div>
-        <div style="order:{{ rsvpOrder }};border-left:{{ colBorder }};border-right:{{ colBorder }};padding:0 {{ colPad }}">
-          <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd">KINDLY</div>
-          <div style="font-size:clamp(52px,44px + 2vw,76px);line-height:1.05;letter-spacing:.05em;padding-left:.05em">RSVP</div>
-          <sc-if value="{{ hasDeadline }}" hint-placeholder-val="{{ false }}"><div style="font-style:italic">by {{ deadline }}</div></sc-if>
-          <sc-if value="{{ unanswered }}" hint-placeholder-val="{{ true }}">
-            <div style="font-size:1.1em;line-height:1.25;margin-top:12px">We can’t wait<br>to celebrate with you!</div>
-            <sc-if value="{{ hasGuest }}" hint-placeholder-val="{{ true }}"><div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15;margin:14px 0 18px">{{ guest }}</div></sc-if>
-            <sc-if value="{{ needsName }}" hint-placeholder-val="{{ false }}"><input ref="{{ nameRef }}" type="text" autocomplete="name" maxlength="120" aria-label="Your name" placeholder="Your name" style="display:block;box-sizing:border-box;width:min(280px,100%);height:48px;margin:14px auto 18px;padding:0 8px;border:0;border-bottom:1px solid rgba(228,202,177,.7);border-radius:0;background:transparent;color:#e4cab1;text-align:center;font:400 26px/1 Italiana,serif;outline-offset:4px"></sc-if>
-            <button onClick="{{ accept }}" style="display:block;width:min(240px,100%);height:48px;margin:0 auto 10px;padding:0;border:1px solid #e4cab1;border-radius:24px;background:#e4cab1;color:#3c1b22;font:600 18px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer" style-hover="background:#f1dfcc">Joyfully accept</button>
-            <button onClick="{{ decline }}" style="display:block;width:min(240px,100%);height:48px;margin:0 auto;padding:0;border:1px solid #e4cab1;border-radius:24px;background:transparent;color:#e4cab1;font:600 18px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer" style-hover="background:rgba(228,202,177,.14)">Regretfully decline</button>
-            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-style:italic;margin-top:12px">{{ error }}</div></sc-if>
-          </sc-if>
-          <sc-if value="{{ accepted }}" hint-placeholder-val="{{ false }}">
-            <div style="font-size:1.1em;margin-top:12px">Thank you,</div>
-            <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15">{{ guest }}</div>
-            <div style="font-size:1.1em;line-height:1.25;margin-top:10px">Your reply is in.<br>See you on 20 March.</div>
-            <button onClick="{{ reset }}" style="display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#b3babd;font:italic 500 17px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
-          </sc-if>
-          <sc-if value="{{ declined }}" hint-placeholder-val="{{ false }}">
-            <div style="font-size:1.1em;margin-top:12px">Thank you for letting us know,</div>
-            <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15">{{ guest }}</div>
-            <div style="font-size:1.1em;margin-top:10px">You will be missed.</div>
-            <button onClick="{{ reset }}" style="display:block;margin:10px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#b3babd;font:italic 500 17px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
-          </sc-if>
+        <div style="order:{{ rsvpOrder }};padding:0 {{ rsvpPad }}">
+          <div style="width:min(340px,100%);aspect-ratio:348/479;margin:0 auto;padding:14px;box-sizing:border-box;border-radius:50%;background:#9b8d43;box-shadow:0 18px 30px -14px rgba(0,0,0,.55)">
+            <div style="height:100%;box-sizing:border-box;border-radius:50%;background:#766f38;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px;font-size:18px;font-weight:500;line-height:1.25">
+              <div style="font-size:15px;letter-spacing:.22em;padding-left:.22em">KINDLY</div>
+              <div style="font-size:44px;font-weight:400;line-height:1.05;letter-spacing:.05em;padding-left:.05em">RSVP</div>
+              <sc-if value="{{ hasDeadline }}" hint-placeholder-val="{{ false }}"><div style="font-style:italic;font-size:17px">by {{ deadline }}</div></sc-if>
+              <div style="width:110px;height:1px;background:#e4cab1;opacity:.6;margin:10px auto 12px"></div>
+              <sc-if value="{{ unanswered }}" hint-placeholder-val="{{ true }}">
+                <div>We can’t wait<br>to celebrate with you!</div>
+                <div style="margin:10px 0 12px"><sc-if value="{{ hasGuest }}" hint-placeholder-val="{{ true }}"><div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div></sc-if><sc-if value="{{ needsName }}" hint-placeholder-val="{{ false }}"><input ref="{{ nameRef }}" type="text" autocomplete="name" maxlength="120" aria-label="Your name" placeholder="Your name" style="display:block;box-sizing:border-box;width:184px;max-width:100%;height:36px;margin:0 auto;padding:0 6px;border:0;border-bottom:1px solid rgba(228,202,177,.8);border-radius:0;background:transparent;color:#e4cab1;text-align:center;font:400 22px/1 Italiana,serif;outline-offset:3px"></sc-if></div>
+                <button onClick="{{ accept }}" style="display:block;width:184px;max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto 8px;background:#e4cab1;color:#3c1b22" style-hover="background:#f1dfcc">Joyfully accept</button>
+                <button onClick="{{ decline }}" style="display:block;width:184px;max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto;background:transparent;color:#e4cab1" style-hover="background:rgba(228,202,177,.16)">Regretfully decline</button>
+              </sc-if>
+              <sc-if value="{{ accepted }}" hint-placeholder-val="{{ false }}">
+                <div>Thank you,</div>
+                <div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div>
+                <div style="margin:8px 0 12px">Your reply is in.<br>See you on 20 March.</div>
+                <button onClick="{{ calendar }}" style="display:block;width:184px;max-width:100%;height:44px;padding:0;border:1px solid #e4cab1;border-radius:22px;font:600 17px/1 'Cormorant Garamond',Georgia,serif;cursor:pointer;margin:0 auto;background:#e4cab1;color:#3c1b22" style-hover="background:#f1dfcc">Add to calendar</button>
+                <button onClick="{{ reset }}" style="display:block;margin:4px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#e4cab1;font:italic 500 16px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
+              </sc-if>
+              <sc-if value="{{ declined }}" hint-placeholder-val="{{ false }}">
+                <div>Thank you for<br>letting us know,</div>
+                <div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div>
+                <div style="margin-top:8px">You will be missed.</div>
+                <button onClick="{{ reset }}" style="display:block;margin:4px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:#e4cab1;font:italic 500 16px 'Cormorant Garamond',Georgia,serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer">Change reply</button>
+              </sc-if>
+            </div>
+          </div>
+          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-style:italic;margin-top:14px">{{ error }}</div></sc-if>
         </div>
         <div style="order:3;padding:0 {{ colPad }}">
           <div style="font-style:italic;font-size:1.12em;text-wrap:balance">followed by a reception at</div>
           <div style="font-size:clamp(24px,21px + .7vw,32px);font-weight:500;line-height:1.2;margin-top:6px">Palazzo Guarena</div>
           <div>Qrendi</div>
-          <a href="https://www.google.com/maps/search/Palazzo+Guarena,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;color:#b3babd;font-style:italic;text-underline-offset:4px" style-hover="color:#e4cab1">Open in Maps</a>
+          <a href="https://www.google.com/maps/search/Palazzo+Guarena,+Qrendi,+Malta" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;height:44px;padding:0 22px;margin-top:12px;border-radius:22px;background:#b3babd;color:#3c1b22;font-size:17px;font-weight:600;text-decoration:none" style-hover="background:#cdd3d5;color:#3c1b22">Open in Maps</a>
         </div>
       </div>
       <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 0 30px"><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div><div style="width:6px;height:6px;background:#e4cab1;transform:rotate(45deg)"></div><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div></div>
+      <div style="margin:0 {{ bandBleed }};padding:40px {{ bandPadX }};background:repeating-linear-gradient(90deg,#877e3c 0 39px,#9d8f46 39px 78px);color:#3c1b22;font-weight:600">
       <div style="display:grid;grid-template-columns:{{ triCols }};align-items:center;gap:24px 0">
         <div style="order:1;padding:0 {{ colPad }}">
-          <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd">DRESS CODE</div>
+          <div style="font-size:15px;letter-spacing:.24em;padding-left:.24em">DRESS CODE</div>
           <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,40px);line-height:1.15;margin-top:4px">Formal attire</div>
         </div>
         <div style="order:{{ kiteOrder }}">
           <div style="width:min(clamp(216px,18vw,270px),70%);margin:0 auto"><img src="assets/iris-liner.png" alt="" style="display:block;width:100%;height:auto;margin-bottom:-10%;clip-path:polygon(50% 0,100% 52.5%,50% 86%,0 52.5%)"></div>
         </div>
         <div style="order:3;padding:0 {{ colPad }}">
-          <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd">GIFTS</div>
+          <div style="font-size:15px;letter-spacing:.24em;padding-left:.24em">GIFTS</div>
           <div style="font-size:1.06em;line-height:1.3;margin-top:6px">Your presence is the only gift we ask for.</div>
         </div>
       </div>
+      </div>
       <div style="display:flex;align-items:center;justify-content:center;gap:12px;padding:34px 0 26px"><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div><div style="width:6px;height:6px;background:#e4cab1;transform:rotate(45deg)"></div><div style="width:64px;height:1px;background:#e4cab1;opacity:.5"></div></div>
+      <div>
       <div style="font-size:14px;letter-spacing:.24em;padding-left:.24em;color:#b3babd;margin-bottom:8px">QUESTIONS</div>
       <div style="max-width:760px;margin:0 auto;text-align:left">
         <div style="border-bottom:1px solid rgba(228,202,177,.4)">
@@ -127,6 +135,7 @@
           <button onClick="{{ faq2.toggle }}" aria-expanded="{{ faq2.expanded }}" style="display:flex;width:100%;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:1.12em;font-weight:500;line-height:1.2;text-align:left;cursor:pointer;transition:color .25s" style-hover="color:#f1dfcc">Can I bring a guest?<span style="flex:none;font-size:24px;line-height:1;font-weight:400;transition:transform .45s cubic-bezier(.6,.05,.25,1);transform:{{ faq2.plus }}">+</span></button>
           <div style="display:grid;grid-template-rows:{{ faq2.rows }};transition:grid-template-rows .45s cubic-bezier(.6,.05,.25,1)"><div style="overflow:hidden;min-height:0"><div style="padding:0 28px 18px 0;opacity:{{ faq2.opacity }};transform:{{ faq2.shift }};transition:opacity .4s ease,transform .45s cubic-bezier(.6,.05,.25,1)">Places are reserved for the guests named on your invitation.</div></div></div>
         </div>
+      </div>
       </div>
       <div style="width:clamp(104px,8vw,124px);aspect-ratio:348/479;margin:40px auto 0;border-radius:50%;background:#766f38 url(assets/oval-monogram.png) center/104% 103% no-repeat;box-shadow:0 10px 16px -8px rgba(0,0,0,.6)"></div>
       <div style="position:relative;font-size:13px;letter-spacing:.24em;padding-left:.24em;margin:22px 0 0">XX. III. MMXXVII</div>
@@ -190,6 +199,15 @@ class Component extends DCLogic {
         this.setState({ reply: null, error: 'Sorry, we could not send your reply. Please try again.' });
       });
   }
+  addToCalendar() {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Martin and Yasmin//Wedding//EN', 'BEGIN:VEVENT', 'UID:martin-yasmin-20270320@wedding', 'DTSTAMP:20261208T000000Z',
+      'DTSTART:20270320T150000Z', 'DTEND:20270320T220000Z', 'SUMMARY:Wedding of Martin Bonnici and Yasmin Cassar',
+      'LOCATION:Santwarju tal-Ħniena (Our Lady of Mercy Chapel)\\, Qrendi\\, Malta',
+      'DESCRIPTION:Wedding ceremony at 4:00 PM\\, followed by a reception at Palazzo Guarena\\, Qrendi.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' })), a = document.createElement('a');
+    a.href = url; a.download = 'Martin-and-Yasmin-wedding.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
   openCard() {
     if (this.state.open) return;
     this.setState({ open: true });
@@ -247,12 +265,14 @@ class Component extends DCLogic {
     const ovalEdge = 26.8 * sc + Math.max(20, 9 * sc);
     const ovalH = Math.max(220, Math.min(Math.min(Math.min(320, Math.max(288, 0.22 * vw)), 0.8 * W) * 479 / 348, vh - envTop - pad - ovalEdge - 110));
     const hintTop = ovalEdge + ovalH + 18;
+    const bleed = Math.round(23.4 * sc + Math.min(44, Math.max(12, 0.035 * W))) - Math.round(23.4 * sc) - 2;
     const ease = 'cubic-bezier(.6,.05,.25,1)';
     const faqs = {};
     for (let i = 0; i < 8; i++) { const on = s.faq === i; faqs['faq' + i] = { toggle: () => this.setState({ faq: on ? -1 : i }), expanded: on, rows: on ? '1fr' : '0fr', opacity: on ? '1' : '0', shift: on ? 'translateY(0)' : 'translateY(-8px)', plus: on ? 'rotate(45deg)' : 'rotate(0deg)' }; }
     const r = s.reply, deadline = (this.props.rsvpDeadline || '').trim();
     return {
       ...faqs,
+      calendar: () => this.addToCalendar(), bandBleed: '-' + bleed + 'px', bandPadX: bleed + 'px', rsvpPad: wide ? '12px' : '0px',
       ovalW: Math.round(ovalH * 348 / 479) + 'px', ovalTop: Math.round(ovalEdge) + 'px', hintTop: Math.round(hintTop) + 'px',
       linesTop: r1(pad + TOP.H * sc) + 'px', linesBottom: r1(pad + BOT.H * sc) + 'px', textTopPx: Math.round(textTop) + 'px', endPad: Math.round(80 * sc) + 'px',
       patInset: Math.round(pad + 23.4 * sc + 3) + 'px', patTop: Math.round(pad + hintTop + 78) + 'px', patSize: Math.round(Math.min(762, Math.max(420, W - 46.8 * sc))) + 'px',

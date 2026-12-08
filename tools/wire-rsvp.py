@@ -25,16 +25,18 @@ rep('<html>\n<head>\n<meta charset="utf-8">',
     '<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Martin &amp; Yasmin · 20 March 2027</title>\n<meta name="robots" content="noindex">')
 
 # Guest name from the link, or a name field when the link carries none.
-old = '''            <div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15;margin:14px 0 18px">{{ guest }}</div>
-            <button onClick="{{ accept }}"'''
-rep(old, '''            <sc-if value="{{ hasGuest }}" hint-placeholder-val="{{ true }}"><div style="font-family:Italiana,serif;font-size:clamp(30px,26px + 1vw,42px);line-height:1.15;margin:14px 0 18px">{{ guest }}</div></sc-if>
-            <sc-if value="{{ needsName }}" hint-placeholder-val="{{ false }}"><input ref="{{ nameRef }}" type="text" autocomplete="name" maxlength="120" aria-label="Your name" placeholder="Your name" style="display:block;box-sizing:border-box;width:min(280px,100%);height:48px;margin:14px auto 18px;padding:0 8px;border:0;border-bottom:1px solid rgba(228,202,177,.7);border-radius:0;background:transparent;color:#e4cab1;text-align:center;font:400 26px/1 Italiana,serif;outline-offset:4px"></sc-if>
-            <button onClick="{{ accept }}"''')
+old = """<div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div></div>
+                <button onClick="{{ accept }}\""""
+rep(old, """<sc-if value="{{ hasGuest }}" hint-placeholder-val="{{ true }}"><div style="font-family:Italiana,serif;font-weight:400;font-size:24px;line-height:1.15">{{ guest }}</div></sc-if><sc-if value="{{ needsName }}" hint-placeholder-val="{{ false }}"><input ref="{{ nameRef }}" type="text" autocomplete="name" maxlength="120" aria-label="Your name" placeholder="Your name" style="display:block;box-sizing:border-box;width:184px;max-width:100%;height:36px;margin:0 auto;padding:0 6px;border:0;border-bottom:1px solid rgba(228,202,177,.8);border-radius:0;background:transparent;color:#e4cab1;text-align:center;font:400 22px/1 Italiana,serif;outline-offset:3px"></sc-if></div>
+                <button onClick="{{ accept }}\"""")
 
-old = '''style-hover="background:rgba(228,202,177,.14)">Regretfully decline</button>
-'''
-rep(old, old + '''            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-style:italic;margin-top:12px">{{ error }}</div></sc-if>
-''')
+# Error line under the RSVP oval (the oval itself has no room to grow).
+old = """              </sc-if>
+            </div>
+          </div>
+"""
+rep(old, old + """          <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}"><div role="alert" style="font-style:italic;margin-top:14px">{{ error }}</div></sc-if>
+""")
 
 m = re.search(r"^  state = \{ (.*reply: null,)(.*)\};$", s, re.M)
 assert m, 'state line not found'
@@ -51,7 +53,9 @@ rep("""  componentDidMount() {
     } catch (e) {}
 """)
 
-a, b = s.index("  guest() {"), s.index("  openCard() {")
+m = re.search(r"^  guest\(\) \{\n.*?\n  \}\n", s, re.M | re.S)
+assert m and 'guestNames' in m.group(0), 'guest() method not found'
+a, b = m.start(), m.end()
 s = s[:a] + """  urlGuest() {
     try { return (new URLSearchParams(window.location.search).get('guest') || '').trim(); } catch (e) { return ''; }
   }
