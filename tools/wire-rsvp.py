@@ -58,10 +58,10 @@ rep(".then(r => { if (!r.ok) throw new Error('send failed'); }) : new Promise(re
 old = "if (saved && saved.name) this.setState({ name: saved.name, reply: saved.reply || null }); } catch (e) {}\n"
 rep(old, old + "    try { const g = (new URLSearchParams(window.location.search).get('guest') || '').trim().slice(0, 80); if (g && !this.state.name) this.setState(st => st.name ? null : { name: g }); } catch (e) {}\n")
 
-# Music: when assets/flying.mp3 sits beside index.html, opening the card (the click on the oval) starts it.
+# Music: when assets/flying.mp3 sits beside index.html, opening the card (the click on the oval) starts it, 50 seconds in.
 if (out.parent / 'assets' / 'flying.mp3').exists():
     old = "if (this.opening || this.state.open) return;\n    this.opening = true;\n"
-    rep(old, old + "    try { if (!this.music) this.music = new Audio(new URL('assets/flying.mp3', window.location.href.split(/[?#]/)[0]).href); this.music.play().catch(() => {}); } catch (e) {}\n")
+    rep(old, old + "    try { if (!this.music) { this.music = new Audio(new URL('assets/flying.mp3', window.location.href.split(/[?#]/)[0]).href); this.music.currentTime = 50; } this.music.play().catch(() => {}); } catch (e) {}\n")
 
 out.write_text(s, encoding='utf-8')
 print('wrote', out, '| sheet URL', 'set' if url else 'EMPTY')
