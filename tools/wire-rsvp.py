@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Turn a design export ("Wedding RSVP Site.dc.html") into the site's index.html.
+"""Turn a design export into the site's index.html.
 
-Usage: tools/wire-rsvp.py "<path to exported .dc.html>" [sheet web app URL]
+Usage: tools/wire-rsvp.py "<path to export>" [sheet web app URL]
+
+The export is either the loose "Wedding RSVP Site.dc.html" (needs support.js and assets/ beside
+index.html) or the single-file "... - Wedding RSVP Site.html" (everything packed inside it; the
+page is stored there as a JSON string, so the same edits are applied in JSON-escaped form).
 
 The design sends replies itself (name field, POST to its `sheetUrl` setting). This script only:
   - adds a page title and a no-index tag,
@@ -12,7 +16,7 @@ The design sends replies itself (name field, POST to its `sheetUrl` setting). Th
   - pre-fills the name from a ?guest= link.
 Fails loudly if the export no longer contains the markup it expects.
 """
-import re, sys, pathlib
+import json, re, sys, pathlib
 
 src = pathlib.Path(sys.argv[1]).read_text(encoding='utf-8')
 out = pathlib.Path(__file__).resolve().parent.parent / 'index.html'
@@ -24,13 +28,25 @@ if not url and out.exists():
 assert re.fullmatch(r'(https://script\.google\.com/macros/s/[\w-]+/exec)?', url), 'unexpected sheet URL: ' + url
 
 s = src
-def rep(a, b):
+packed = '<script type="__bundler/template">' in s
+TITLE = '<title>Martin &amp; Yasmin · 20 March 2027</title>'
+ROBOTS = '<meta name="robots" content="noindex">'
+def esc(x):
+    """Spell x the way it appears inside the packed page's JSON string."""
+    return json.dumps(x, ensure_ascii=False)[1:-1].replace('</', '<\\u002F') if packed else x
+def rep(a, b, raw=False):
     global s
+    if not raw: a, b = esc(a), esc(b)
     assert s.count(a) == 1, ('expected exactly once', a[:70], s.count(a))
     s = s.replace(a, b)
 
-rep('<html>\n<head>\n<meta charset="utf-8">',
-    '<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>Martin &amp; Yasmin · 20 March 2027</title>\n<meta name="robots" content="noindex">')
+if packed:
+    rep('<html>\n<head>\n  <meta charset="utf-8">', '<html lang="en">\n<head>\n  <meta charset="utf-8">\n  ' + ROBOTS, raw=True)
+    rep('<title>Bundled Page</title>', TITLE, raw=True)
+    rep('<html><head><script data-packed-page=', '<html lang="en"><head>' + TITLE + ROBOTS + '<script data-packed-page=')
+else:
+    rep('<html>\n<head>\n<meta charset="utf-8">',
+        '<html lang="en">\n<head>\n<meta charset="utf-8">\n' + TITLE + '\n' + ROBOTS)
 
 assert len(re.findall(URL_RE, s)) == 1, 'sheetUrl setting not found'
 s = re.sub(URL_RE, lambda m: m.group(1) + url + m.group(3), s)
