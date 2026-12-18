@@ -13,7 +13,8 @@ The design sends replies itself (name field, POST to its `sheetUrl` setting). Th
     current index.html when not given),
   - makes a reply count as sent only when the sheet answers {"ok": true}, and fail when no
     sheet URL is set (the export pretends to succeed in that case, which suits a preview only),
-  - pre-fills the name from a ?guest= link.
+  - pre-fills the name from a ?guest= link,
+  - plays assets/flying.mp3 when the card is opened, if that file exists.
 Fails loudly if the export no longer contains the markup it expects.
 """
 import json, re, sys, pathlib
@@ -56,6 +57,11 @@ rep(".then(r => { if (!r.ok) throw new Error('send failed'); }) : new Promise(re
 
 old = "if (saved && saved.name) this.setState({ name: saved.name, reply: saved.reply || null }); } catch (e) {}\n"
 rep(old, old + "    try { const g = (new URLSearchParams(window.location.search).get('guest') || '').trim().slice(0, 80); if (g && !this.state.name) this.setState(st => st.name ? null : { name: g }); } catch (e) {}\n")
+
+# Music: when assets/flying.mp3 sits beside index.html, opening the card (the click on the oval) starts it.
+if (out.parent / 'assets' / 'flying.mp3').exists():
+    old = "if (this.opening || this.state.open) return;\n    this.opening = true;\n"
+    rep(old, old + "    try { if (!this.music) this.music = new Audio(new URL('assets/flying.mp3', window.location.href.split(/[?#]/)[0]).href); this.music.play().catch(() => {}); } catch (e) {}\n")
 
 out.write_text(s, encoding='utf-8')
 print('wrote', out, '| sheet URL', 'set' if url else 'EMPTY')
