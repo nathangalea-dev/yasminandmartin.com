@@ -61,7 +61,7 @@ rep(old, old + "    try { const g = (new URLSearchParams(window.location.search)
 # Music: when assets/flying.mp3 sits beside index.html, opening the card (the click on the oval) starts it, 50 seconds in.
 if (out.parent / 'assets' / 'flying.mp3').exists():
     old = "if (this.opening || this.state.open) return;\n    this.opening = true;\n"
-    rep(old, old + "    try { if (!this.music) { this.music = new Audio(new URL('assets/flying.mp3', window.location.href.split(/[?#]/)[0]).href); this.music.currentTime = 50; } this.music.play().catch(() => {}); } catch (e) {}\n")
+    rep(old, old + "    try { if (!this.music) { this.music = new Audio(new URL('assets/flying.mp3', window.location.href.split(/[?#]/)[0]).href); const m = this.music, seek = () => { try { if (m.currentTime < 50) m.currentTime = 50; } catch (e) {} }; seek(); m.addEventListener('loadedmetadata', seek, { once: true }); } this.music.play().catch(() => {}); } catch (e) {}\n")
 
 out.write_text(s, encoding='utf-8')
 print('wrote', out, '| sheet URL', 'set' if url else 'EMPTY')
