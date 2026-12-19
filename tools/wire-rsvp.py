@@ -20,6 +20,7 @@ The design sends replies itself (name field, POST to its `sheetUrl` setting). Th
   - plays assets/flying.mp3 when the card is opened, if that file exists, and adds a round
     music on/off button in the bottom right corner,
   - rewords the three questions (FAQS below),
+  - puts the line drawings tools/chapel.svg and tools/palazzo.svg above the two venues,
   - makes the name hint and the decline button easier to read on the olive oval.
 Fails loudly if the export no longer contains the markup it expects.
 """
@@ -91,6 +92,12 @@ rep('input::placeholder{color:rgba(228,202,177,.75);font-style:italic}', 'input:
 rep('.btn.idle{opacity:.45;pointer-events:none}', '.btn.idle{opacity:.8;pointer-events:none}')
 rep('margin:0 auto;background:transparent;color:#e4cab1" style-hover="background:rgba(228,202,177,.16)">{{ declineLabel }}',
     'margin:0 auto;background:rgba(60,27,34,.22);color:#f6ead9;border-color:#f6ead9" style-hover="background:rgba(60,27,34,.4)">{{ declineLabel }}')
+
+# Venue drawings: one above each venue's details.
+tools = pathlib.Path(__file__).resolve().parent
+for svg, anchor in [('chapel.svg', '<div style="font-style:italic;font-size:1.12em">Wedding Ceremony</div>'),
+                    ('palazzo.svg', '<div style="font-style:italic;font-size:1.12em;text-wrap:balance">followed by a reception at</div>')]:
+    rep(anchor, (tools / svg).read_text(encoding='utf-8').strip() + anchor)
 
 # Music: when assets/flying.mp3 sits beside index.html, opening the card (the click on the oval) starts it,
 # and a round button fixed in the bottom right corner turns it off and on again.
