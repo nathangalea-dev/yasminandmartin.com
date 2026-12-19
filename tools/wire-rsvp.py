@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Turn a design export into the site's index.html.
 
-Usage: tools/wire-rsvp.py "<path to export>" [sheet web app URL]
+Usage: tools/wire-rsvp.py "<path to export>" [sheet web app URL] [reply-by date]
+
+The reply-by date (e.g. "1st March") overrides the export's own `rsvpDeadline` for this build only;
+leave it out to keep what the design says. Pass "" as the URL to keep the current one.
 
 The export is either the loose "Wedding RSVP Site.dc.html" (needs support.js and assets/ beside
 index.html) or the single-file "... - Wedding RSVP Site.html" (everything packed inside it; the
@@ -51,6 +54,13 @@ else:
 
 assert len(re.findall(URL_RE, s)) == 1, 'sheetUrl setting not found'
 s = re.sub(URL_RE, lambda m: m.group(1) + url + m.group(3), s)
+
+deadline = sys.argv[3] if len(sys.argv) > 3 else None
+if deadline is not None:
+    DL_RE = r'(rsvpDeadline&quot;:\{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;)(.*?)(&quot;)'
+    assert re.fullmatch(r'[\w ,.-]*', deadline), 'unexpected deadline text: ' + deadline
+    assert len(re.findall(DL_RE, s)) == 1, 'rsvpDeadline setting not found'
+    s = re.sub(DL_RE, lambda m: m.group(1) + deadline + m.group(3), s)
 
 rep(".then(r => { if (!r.ok) throw new Error('send failed'); }) : new Promise(res => setTimeout(res, 700));",
     ".then(r => { if (!r.ok) throw new Error('send failed'); return r.json(); }).then(d => { if (!d || d.ok !== true) throw new Error('not saved'); }) : Promise.reject(new Error('no sheet URL'));")
