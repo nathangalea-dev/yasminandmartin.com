@@ -20,7 +20,7 @@ The design sends replies itself (name field, POST to its `sheetUrl` setting). Th
   - plays assets/flying.mp3 when the card is opened, if that file exists, and adds a round
     music on/off button in the bottom right corner,
   - rewords the three questions (FAQS below),
-  - puts the line drawings tools/chapel.svg and tools/palazzo.svg above the two venues,
+  - puts the sketches tools/chapel.png and tools/palazzo.png above the two venues,
   - makes the name hint and the decline button easier to read on the olive oval.
 Fails loudly if the export no longer contains the markup it expects.
 """
@@ -93,11 +93,14 @@ rep('.btn.idle{opacity:.45;pointer-events:none}', '.btn.idle{opacity:.8;pointer-
 rep('margin:0 auto;background:transparent;color:#e4cab1" style-hover="background:rgba(228,202,177,.16)">{{ declineLabel }}',
     'margin:0 auto;background:rgba(60,27,34,.22);color:#f6ead9;border-color:#f6ead9" style-hover="background:rgba(60,27,34,.4)">{{ declineLabel }}')
 
-# Venue drawings: one above each venue's details.
+# Venue drawings: one above each venue's details. The PNGs are cream line art on a transparent ground,
+# cut from the couple's sketch image by tools/cut-sketches.py, and are packed into the page itself.
+import base64
 tools = pathlib.Path(__file__).resolve().parent
-for svg, anchor in [('chapel.svg', '<div style="font-style:italic;font-size:1.12em">Wedding Ceremony</div>'),
-                    ('palazzo.svg', '<div style="font-style:italic;font-size:1.12em;text-wrap:balance">followed by a reception at</div>')]:
-    rep(anchor, (tools / svg).read_text(encoding='utf-8').strip() + anchor)
+for png, w, h, anchor in [('chapel.png', 640, 400, '<div style="font-style:italic;font-size:1.12em">Wedding Ceremony</div>'),
+                          ('palazzo.png', 640, 392, '<div style="font-style:italic;font-size:1.12em;text-wrap:balance">followed by a reception at</div>')]:
+    uri = 'data:image/png;base64,' + base64.b64encode((tools / png).read_bytes()).decode()
+    rep(anchor, '<img src="%s" alt="" width="%d" height="%d" style="display:block;width:min(340px,100%%);height:auto;margin:0 auto 10px">' % (uri, w, h) + anchor)
 
 # Music: when assets/flying.mp3 sits beside index.html, opening the card (the click on the oval) starts it,
 # and a round button fixed in the bottom right corner turns it off and on again.
